@@ -103,6 +103,8 @@
   .parte{font-family:Cinzel,serif;font-size:.72rem;letter-spacing:.18em;color:var(--ouro);text-transform:uppercase;margin-bottom:8px}
   .enunciado{font-family:"Playfair Display",serif;font-size:clamp(1.2rem,3vw,1.5rem);color:var(--noite);line-height:1.35;margin-bottom:22px}
   .opcoes{display:grid;gap:10px}
+  .dica{margin:-10px 0 18px;font-size:.88rem;color:var(--suave);background:var(--marfim);border-left:3px solid var(--ouro-claro);padding:8px 12px;border-radius:0 6px 6px 0}
+  .dica[hidden]{display:none}
   .opcao{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--marfim);border:1.5px solid var(--linha);border-radius:9px;padding:15px 16px;font:500 1rem/1.4 Inter,sans-serif;color:var(--tinta);cursor:pointer;transition:border-color .15s,background .15s}
   .opcao:hover{border-color:var(--ouro-claro);background:#fff}
   .opcao .letra{flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--linha);display:grid;place-items:center;font-size:.85rem;color:var(--suave);background:#fff}
@@ -280,6 +282,7 @@
       <div class="tela" id="telaPergunta">
         <div class="parte" id="qParte"></div>
         <div class="enunciado" id="qEnunciado"></div>
+        <p class="dica" id="qDica" hidden>Nunca estudou? Sem problema: escolha a opção que parecer mais certa. Isso ajuda a indicar a turma ideal para você.</p>
         <div class="opcoes" id="qOpcoes"></div>
         <div class="acoes">
           <button class="btn btn-ghost" type="button" id="btnVoltar">← Voltar</button>
@@ -333,7 +336,7 @@
     <div class="titulo-secao"><div class="eyebrow">Dúvidas</div><h2>Perguntas frequentes</h2></div>
     <div class="faq">
       <details><summary>O teste é gratuito?</summary><p>Sim, totalmente gratuito, e leva cerca de 3 minutos.</p></details>
-      <details><summary>Nunca estudei francês. Posso fazer?</summary><p>Pode, e deve. Logo no começo existe a opção "nunca estudei francês", que leva direto ao resultado do nível básico.</p></details>
+      <details><summary>Nunca estudei francês. Posso fazer?</summary><p>Pode, e deve. Responda as 15 perguntas mesmo assim: se não souber, escolha a opção que parecer mais certa. O resultado indica a turma ideal para você começar.</p></details>
       <details><summary>O que é o grupo VIP?</summary><p>Um grupo de WhatsApp só de avisos, em que apenas o professor e a equipe enviam mensagens. Lá você recebe conteúdos, o link da aula aberta e a condição especial da Turma Fundadora.</p></details>
       <details><summary>Quando começam as turmas?</summary><p>Em janeiro de 2027. Datas e horários são divulgados no grupo VIP e na aula aberta.</p></details>
       <details><summary>As aulas são ao vivo?</summary><p>Sim, ao vivo e online, com o Prof. Carlos, em turmas de 6 a 8 alunos.</p></details>
@@ -418,7 +421,7 @@ const RESULTADOS = {
    ============================================================ */
 const $ = id => document.getElementById(id);
 const LETRAS = ["a","b","c","d"];
-const estado = { entrada:null, atual:0, respostas:Array(PERGUNTAS.length).fill(null), pulou:false };
+const estado = { entrada:null, atual:0, respostas:Array(PERGUNTAS.length).fill(null) };
 
 function embaralhar(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 // ordem aleatória, fixa durante a visita (guarda o índice original de cada alternativa)
@@ -452,23 +455,25 @@ function renderEntrada(){
   const box=$("opcoesEntrada"); box.innerHTML="";
   ENTRADA.forEach((e,i)=> box.appendChild(criarOpcao(e.t, LETRAS[i], estado.entrada===e.v, ()=>{
     estado.entrada=e.v; renderEntrada();
-    setTimeout(()=>{
-      if(e.v==="nunca"){ estado.pulou=true; irContato(); }
-      else { estado.pulou=false; estado.atual=0; renderPergunta(); }
-      rolarParaQuiz();
-    },250);
+    // Todos fazem as 15 perguntas, inclusive quem nunca estudou
+    setTimeout(()=>{ estado.atual=0; renderPergunta(); rolarParaQuiz(); },250);
   })));
   progresso(0,1,"Antes de começar");
 }
 
-// Perguntas: uma por tela, avança sozinha ao escolher
+// Perguntas: uma por tela, avança sozinha ao escolher.
+// Toques nos primeiros 300 ms de uma pergunta nova são ignorados (evita que um toque duplo responda a seguinte).
+let ultimaMostrada=-1, mostradaEm=0;
 function renderPergunta(){
   const i=estado.atual, q=PERGUNTAS[i];
+  if(i!==ultimaMostrada){ ultimaMostrada=i; mostradaEm=Date.now(); }
   mostrar("telaPergunta");
+  $("qDica").hidden = !(estado.entrada==="nunca" && i<5);
   $("qParte").textContent=q.p+" · Pergunta "+(i+1);
   $("qEnunciado").textContent=q.q;
   const box=$("qOpcoes"); box.innerHTML="";
   ORDEM[i].forEach((orig,pos)=> box.appendChild(criarOpcao(q.o[orig], LETRAS[pos], estado.respostas[i]===orig, ()=>{
+    if(Date.now()-mostradaEm<300) return;
     estado.respostas[i]=orig; renderPergunta();
     setTimeout(()=>{ if(estado.atual===i && $("telaPergunta").classList.contains("ativa")) avancar(); },320);
   })));
@@ -487,22 +492,19 @@ $("btnVoltar").addEventListener("click", ()=>{
   else { mostrar("telaEntrada"); renderEntrada(); }
 });
 
-// Pontuação: 1 ponto por acerto. 0–5 (ou "nunca estudei") Básico · 6–10 Intermediário · 11–15 Avançado
-function acertos(){ return estado.pulou ? 0 : estado.respostas.filter(r=>r===0).length; }
-function nivel(){ const a=acertos(); if(estado.pulou||a<=5) return "Básico"; if(a<=10) return "Intermediário"; return "Avançado"; }
+// Pontuação: 1 ponto por acerto. 0–5 Básico · 6–10 Intermediário · 11–15 Avançado
+function acertos(){ return estado.respostas.filter(r=>r===0).length; }
+function nivel(){ const a=acertos(); if(a<=5) return "Básico"; if(a<=10) return "Intermediário"; return "Avançado"; }
 
 // Dados de contato
 function irContato(){
   mostrar("telaContato");
-  $("introForm").textContent = estado.pulou
-    ? "Ótimo, vamos começar do começo! Preencha os dados abaixo para ver o seu resultado e receber o convite do grupo VIP."
-    : "Pronto! Seu resultado já está calculado. Preencha os dados abaixo para ver o seu nível.";
+  $("introForm").textContent = "Pronto! Seu resultado já está calculado. Preencha os dados abaixo para ver o seu nível.";
   progresso(PERGUNTAS.length, PERGUNTAS.length+1, "Último passo");
   try{ window.fbq && fbq("trackCustom","TesteConcluido"); }catch(e){}
 }
 $("btnVoltarForm").addEventListener("click", ()=>{
-  if(estado.pulou){ mostrar("telaEntrada"); renderEntrada(); }
-  else { estado.atual=PERGUNTAS.length-1; renderPergunta(); }
+  estado.atual=PERGUNTAS.length-1; renderPergunta();
 });
 
 document.querySelectorAll(".chips").forEach(box=>{
@@ -557,9 +559,9 @@ $("form").addEventListener("submit", e=>{
     interesse: fd.get("interesse")||"",
     autorizacao: "sim",
     experiencia: (ENTRADA.find(x=>x.v===estado.entrada)||{}).t||"",
-    acertos: estado.pulou ? "" : acertos(),
+    acertos: acertos(),
     nivel: nivel(),
-    respostas: estado.pulou ? "" : estado.respostas.map((r,i)=>(i+1)+":"+(r===0?"certa":"errada")).join(" "),
+    respostas: estado.respostas.map((r,i)=>(i+1)+":"+(r===0?"certa":"errada")).join(" "),
     pagina: location.href.split("?")[0]
   }, utms());
 
@@ -578,7 +580,7 @@ function mostrarResultado(nome){
   const n=nivel();
   $("rOla").textContent = "Merci, "+nome.split(" ")[0]+" !";
   $("rNivel").textContent = n;
-  $("rPts").textContent = estado.pulou ? "Começando do zero" : acertos()+" de "+PERGUNTAS.length+" acertos";
+  $("rPts").textContent = acertos()+" de "+PERGUNTAS.length+" acertos";
   $("rTexto").textContent = RESULTADOS[n];
   mostrar("telaResultado");
   progresso(1,1,"Resultado");
