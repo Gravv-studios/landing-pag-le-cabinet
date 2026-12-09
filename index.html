@@ -9,6 +9,22 @@
 <meta property="og:description" content="Teste gratuito de 3 minutos com o Prof. Carlos Valoussière, historiador formado pela Sorbonne.">
 <meta property="og:image" content="img/carlos.jpg">
 <meta name="theme-color" content="#1D2044">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '933059386031163');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=933059386031163&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -589,7 +605,7 @@ function mostrarResultado(nome){
 
 // Links
 $("btnVip").href = CONFIG.WHATSAPP_VIP_URL;
-$("btnVip").addEventListener("click",()=>{ try{ window.fbq && fbq("trackCustom","EntrouGrupoVIP"); }catch(e){} });
+$("btnVip").addEventListener("click",()=>{ try{ if(window.fbq){ fbq("track","Contact",{content_name:"Grupo VIP WhatsApp"}); fbq("trackCustom","EntrouGrupoVIP"); } }catch(e){} });
 $("lnkPrivacidade").href = CONFIG.PRIVACIDADE_URL;
 $("lnkContato").href = CONFIG.CONTATO_URL;
 
