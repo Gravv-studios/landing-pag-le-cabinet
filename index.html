@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Descubra o seu nível de francês em 3 minutos · Le Cabinet Français</title>
-<meta name="description" content="Teste de nível gratuito: 15 perguntas rápidas para saber se você está no básico, no intermediário ou no avançado. Com o Prof. Carlos Valoussière.">
+<meta name="description" content="Teste de nível gratuito: 7 perguntas rápidas para saber se você está no básico, no intermediário ou no avançado. Com o Prof. Carlos Valoussière.">
 <meta property="og:title" content="Qual é o seu nível de francês?">
 <meta property="og:description" content="Teste gratuito de 3 minutos com o Prof. Carlos Valoussière, historiador formado pela Sorbonne.">
 <meta property="og:image" content="img/carlos.jpg">
@@ -126,6 +126,20 @@ src="https://www.facebook.com/tr?id=933059386031163&ev=PageView&noscript=1"/></n
   .opcao .letra{flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--linha);display:grid;place-items:center;font-size:.85rem;color:var(--suave);background:#fff}
   .opcao.sel{border-color:var(--ouro);background:#FBF4E6}
   .opcao.sel .letra{background:var(--ouro);border-color:var(--ouro);color:#fff}
+  .opcao[disabled]{cursor:default}
+  .opcao[disabled]:hover{background:var(--marfim);border-color:var(--linha)}
+  .opcao.certa,.opcao.certa:hover{border-color:#2E7D4F;background:#EAF5EE}
+  .opcao.certa .letra{background:#2E7D4F;border-color:#2E7D4F;color:#fff}
+  .opcao.errada,.opcao.errada:hover{border-color:#B3412F;background:#FBECE9}
+  .opcao.errada .letra{background:#B3412F;border-color:#B3412F;color:#fff}
+  .feedback{margin-top:16px;border-radius:10px;padding:14px 16px;animation:in .3s ease}
+  .feedback[hidden]{display:none}
+  .feedback strong{display:block;margin-bottom:4px;font-size:1rem}
+  .feedback p{margin:0;font-size:.95rem;line-height:1.55;color:#3a3c4c}
+  .feedback.fb-certo{background:#EAF5EE;border-left:4px solid #2E7D4F}
+  .feedback.fb-certo strong{color:#2E7D4F}
+  .feedback.fb-errado{background:#FBECE9;border-left:4px solid #B3412F}
+  .feedback.fb-errado strong{color:#B3412F}
   .acoes{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:10px}
 
   form .campo{margin-bottom:18px}
@@ -209,7 +223,7 @@ src="https://www.facebook.com/tr?id=933059386031163&ev=PageView&noscript=1"/></n
 
     <span class="selo">Teste gratuito · 3 minutos</span>
     <h1>Descubra o seu nível de francês em 3 minutos</h1>
-    <p class="sub">Responda 15 perguntas rápidas e saiba se você está no básico, no intermediário ou no avançado. No final, você recebe o seu resultado e um convite para o grupo VIP das Turmas de Janeiro do Prof. Carlos Valoussière.</p>
+    <p class="sub">Responda 7 perguntas rápidas e saiba se você está no básico, no intermediário ou no avançado. No final, você recebe o seu resultado e um convite para o grupo VIP das Turmas de Janeiro do Prof. Carlos Valoussière.</p>
     <a class="btn" id="ctaTopo" href="#teste">Fazer o teste gratuito</a>
     <p class="nota">Sem cadastro para começar. Funciona no celular.</p>
   </div>
@@ -221,7 +235,7 @@ src="https://www.facebook.com/tr?id=933059386031163&ev=PageView&noscript=1"/></n
   <div class="wrap">
     <div class="titulo-secao"><div class="eyebrow">Como funciona</div><h2>Três passos simples</h2></div>
     <div class="passos">
-      <div class="passo"><div class="num">1</div><h3>Faça o teste</h3><p>15 perguntas de múltipla escolha, do mais simples ao mais avançado. Não precisa estudar antes.</p></div>
+      <div class="passo"><div class="num">1</div><h3>Faça o teste</h3><p>7 perguntas de múltipla escolha, do mais simples ao mais avançado. A cada resposta, você já vê a explicação. Não precisa estudar antes.</p></div>
       <div class="passo"><div class="num">2</div><h3>Receba o seu nível</h3><p>Na hora, você descobre em qual nível está e o que precisa para avançar.</p></div>
       <div class="passo"><div class="num">3</div><h3>Entre no grupo VIP</h3><p>Conteúdos exclusivos, a aula aberta de 15/12 e a condição especial de Turma Fundadora, só para quem estiver no grupo.</p></div>
     </div>
@@ -300,6 +314,7 @@ src="https://www.facebook.com/tr?id=933059386031163&ev=PageView&noscript=1"/></n
         <div class="enunciado" id="qEnunciado"></div>
         <p class="dica" id="qDica" hidden>Nunca estudou? Sem problema: escolha a opção que parecer mais certa. Isso ajuda a indicar a turma ideal para você.</p>
         <div class="opcoes" id="qOpcoes"></div>
+        <div class="feedback" id="qFeedback" hidden role="status"><strong id="fbTitulo"></strong><p id="fbTexto"></p></div>
         <div class="acoes">
           <button class="btn btn-ghost" type="button" id="btnVoltar">← Voltar</button>
           <button class="btn" type="button" id="btnProxima" disabled>Próxima</button>
@@ -352,7 +367,7 @@ src="https://www.facebook.com/tr?id=933059386031163&ev=PageView&noscript=1"/></n
     <div class="titulo-secao"><div class="eyebrow">Dúvidas</div><h2>Perguntas frequentes</h2></div>
     <div class="faq">
       <details><summary>O teste é gratuito?</summary><p>Sim, totalmente gratuito, e leva cerca de 3 minutos.</p></details>
-      <details><summary>Nunca estudei francês. Posso fazer?</summary><p>Pode, e deve. Responda as 15 perguntas mesmo assim: se não souber, escolha a opção que parecer mais certa. O resultado indica a turma ideal para você começar.</p></details>
+      <details><summary>Nunca estudei francês. Posso fazer?</summary><p>Pode, e deve. Responda as 7 perguntas mesmo assim: se não souber, escolha a opção que parecer mais certa. O resultado indica a turma ideal para você começar.</p></details>
       <details><summary>O que é o grupo VIP?</summary><p>Um grupo de WhatsApp só de avisos, em que apenas o professor e a equipe enviam mensagens. Lá você recebe conteúdos, o link da aula aberta e a condição especial da Turma Fundadora.</p></details>
       <details><summary>Quando começam as turmas?</summary><p>Em janeiro de 2027. Datas e horários são divulgados no grupo VIP e na aula aberta.</p></details>
       <details><summary>As aulas são ao vivo?</summary><p>Sim, ao vivo e online, com o Prof. Carlos, em turmas de 6 a 8 alunos.</p></details>
@@ -402,22 +417,23 @@ const ENTRADA = [
   {t:"Já falo bem e quero aperfeiçoar", v:"fluente"}
 ];
 
+// 7 perguntas: 3 do básico, 2 do intermediário e 2 do avançado (escolhidas das 15 do roteiro).
+// "e" é a explicação mostrada logo depois que a pessoa responde.
 const PERGUNTAS = [
-  {p:"Parte 1 · Nível básico", q:'Responda: "Bonjour, je m\'appelle Marie. Et vous ?"', o:["Je m'appelle Paulo.","J'ai Paulo.","Je suis appelle Paulo.","Moi appelle Paulo."]},
-  {p:"Parte 1 · Nível básico", q:'Complete: "J\'___ 25 ans."', o:["ai","suis","as","est"]},
-  {p:"Parte 1 · Nível básico", q:'Qual é a resposta para "Où habitez-vous ?"', o:["J'habite à São Paulo.","J'ai trente ans.","Je vais bien, merci.","Je suis professeur."]},
-  {p:"Parte 1 · Nível básico", q:'Qual é o plural de "le livre"?', o:["les livres","la livres","le livres","les livre"]},
-  {p:"Parte 1 · Nível básico", q:'Complete: "Nous ___ au cinéma ce soir."', o:["allons","allez","vont","vais"]},
-  {p:"Parte 2 · Nível intermediário", q:'Complete: "Hier, elle ___ au marché."', o:["est allée","a allé","est allé","va"]},
-  {p:"Parte 2 · Nível intermediário", q:'Complete: "Je ne mange ___ de viande. Je suis végétarien."', o:["jamais","rien","personne","aucun"]},
-  {p:"Parte 2 · Nível intermediário", q:'Complete: "Quand j\'étais petit, je ___ chez ma grand-mère tous les étés."', o:["allais","allé","irai","aille"]},
-  {p:"Parte 2 · Nível intermediário", q:'Complete: "Tu as parlé à Paul ? Oui, je ___ ai parlé hier."', o:["lui","le","leur","y"]},
-  {p:"Parte 2 · Nível intermediário", q:'Complete: "Si j\'ai le temps, je te ___ demain."', o:["téléphonerai","téléphonerais","téléphonais","téléphoné"]},
-  {p:"Parte 3 · Nível avançado", q:'Complete: "Il faut que tu ___ à l\'heure."', o:["sois","es","seras","étais"]},
-  {p:"Parte 3 · Nível avançado", q:'Complete: "Si j\'avais su, je ___ plus tôt."', o:["serais venu","viendrais","suis venu","venais"]},
-  {p:"Parte 3 · Nível avançado", q:'Complete: "C\'est le livre ___ je t\'ai parlé."', o:["dont","que","qui","où"]},
-  {p:"Parte 3 · Nível avançado", q:'O que significa: "Il a beau être riche, il n\'est pas heureux."?', o:["Por mais rico que seja, ele não é feliz.","Ele é rico porque é feliz.","Ele ficou rico e por isso está feliz.","Ele quer ser rico para ser feliz."]},
-  {p:"Parte 3 · Nível avançado", q:'Complete: "Les photos que tu as ___ sont magnifiques."', o:["prises","pris","prise","prenues"]}
+  {p:"Nível básico", q:'Responda: "Bonjour, je m\'appelle Marie. Et vous ?"', o:["Je m'appelle Paulo.","J'ai Paulo.","Je suis appelle Paulo.","Moi appelle Paulo."],
+   e:'Para dizer o nome, o francês usa o verbo s\'appeler: "je m\'appelle", que é literalmente "eu me chamo". "J\'ai" vem do verbo avoir (ter) e não serve para nome.'},
+  {p:"Nível básico", q:'Complete: "J\'___ 25 ans."', o:["ai","suis","as","est"],
+   e:'Em francês, a idade se diz com o verbo avoir (ter), como em português: "J\'ai 25 ans" = "Tenho 25 anos". Nunca com être ("je suis"). "As" é a forma do tu e "est" é do verbo être.'},
+  {p:"Nível básico", q:'Complete: "Nous ___ au cinéma ce soir."', o:["allons","allez","vont","vais"],
+   e:'O verbo aller (ir) é irregular: je vais, tu vas, il va, nous allons, vous allez, ils vont. Com "nous", a forma é "allons": "Nous allons au cinéma" = "Nós vamos ao cinema".'},
+  {p:"Nível intermediário", q:'Complete: "Hier, elle ___ au marché."', o:["est allée","a allé","est allé","va"],
+   e:'No passado composto (passé composé), o verbo aller usa o auxiliar être, e não avoir. Com être, o particípio concorda com o sujeito: elle é feminino, então "allée", com -e no final.'},
+  {p:"Nível intermediário", q:'Complete: "Quand j\'étais petit, je ___ chez ma grand-mère tous les étés."', o:["allais","allé","irai","aille"],
+   e:'Para hábitos no passado ("todos os verões", "quando eu era pequeno") usa-se o imparfait: "j\'allais" = "eu ia". "Irai" é futuro e "aille" é subjuntivo.'},
+  {p:"Nível avançado", q:'Complete: "Il faut que tu ___ à l\'heure."', o:["sois","es","seras","étais"],
+   e:'Depois de "il faut que" (é preciso que) vem sempre o subjuntivo. O subjuntivo de être com tu é "sois": "Il faut que tu sois à l\'heure" = "É preciso que você chegue na hora".'},
+  {p:"Nível avançado", q:'Complete: "C\'est le livre ___ je t\'ai parlé."', o:["dont","que","qui","où"],
+   e:'Usa-se "dont" quando o verbo pede a preposição "de". Como se diz "parler de quelque chose" (falar de algo), fica "le livre dont je t\'ai parlé" = "o livro de que te falei". "Que" só serve quando não há preposição.'}
 ];
 
 const OPCOES_FORM = {
@@ -471,29 +487,47 @@ function renderEntrada(){
   const box=$("opcoesEntrada"); box.innerHTML="";
   ENTRADA.forEach((e,i)=> box.appendChild(criarOpcao(e.t, LETRAS[i], estado.entrada===e.v, ()=>{
     estado.entrada=e.v; renderEntrada();
-    // Todos fazem as 15 perguntas, inclusive quem nunca estudou
+    // Todos fazem as 7 perguntas, inclusive quem nunca estudou
     setTimeout(()=>{ estado.atual=0; renderPergunta(); rolarParaQuiz(); },250);
   })));
   progresso(0,1,"Antes de começar");
 }
 
-// Perguntas: uma por tela, avança sozinha ao escolher.
+// Perguntas: uma por tela. Ao responder, as alternativas travam, a certa fica verde,
+// a errada (se for o caso) fica vermelha e a explicação aparece embaixo. A pessoa segue em "Próxima".
 // Toques nos primeiros 300 ms de uma pergunta nova são ignorados (evita que um toque duplo responda a seguinte).
 let ultimaMostrada=-1, mostradaEm=0;
 function renderPergunta(){
-  const i=estado.atual, q=PERGUNTAS[i];
-  if(i!==ultimaMostrada){ ultimaMostrada=i; mostradaEm=Date.now(); }
+  const i=estado.atual, q=PERGUNTAS[i], resp=estado.respostas[i], respondeu=resp!==null;
+  const nova = i!==ultimaMostrada;
+  if(nova){ ultimaMostrada=i; mostradaEm=Date.now(); }
   mostrar("telaPergunta");
-  $("qDica").hidden = !(estado.entrada==="nunca" && i<5);
+  $("qDica").hidden = !(estado.entrada==="nunca" && i<3 && !respondeu);
   $("qParte").textContent=q.p+" · Pergunta "+(i+1);
   $("qEnunciado").textContent=q.q;
   const box=$("qOpcoes"); box.innerHTML="";
-  ORDEM[i].forEach((orig,pos)=> box.appendChild(criarOpcao(q.o[orig], LETRAS[pos], estado.respostas[i]===orig, ()=>{
-    if(Date.now()-mostradaEm<300) return;
-    estado.respostas[i]=orig; renderPergunta();
-    setTimeout(()=>{ if(estado.atual===i && $("telaPergunta").classList.contains("ativa")) avancar(); },320);
-  })));
-  $("btnProxima").disabled = estado.respostas[i]===null;
+  ORDEM[i].forEach((orig,pos)=>{
+    const b=criarOpcao(q.o[orig], LETRAS[pos], resp===orig, ()=>{
+      if(estado.respostas[i]!==null || Date.now()-mostradaEm<300) return;
+      estado.respostas[i]=orig; renderPergunta();
+      $("qFeedback").scrollIntoView({behavior:"smooth",block:"nearest"});
+    });
+    if(respondeu){
+      b.disabled=true;
+      if(orig===0) b.classList.add("certa");
+      else if(orig===resp) b.classList.add("errada");
+    }
+    box.appendChild(b);
+  });
+  const fb=$("qFeedback");
+  fb.hidden=!respondeu;
+  if(respondeu){
+    const acertou = resp===0;
+    fb.className="feedback "+(acertou?"fb-certo":"fb-errado");
+    $("fbTitulo").textContent = acertou ? "✓ Correto!" : "✗ Não foi dessa vez. A resposta certa é: "+q.o[0];
+    $("fbTexto").textContent = q.e;
+  }
+  $("btnProxima").disabled = !respondeu;
   $("btnProxima").textContent = i===PERGUNTAS.length-1 ? "Concluir" : "Próxima";
   progresso(i, PERGUNTAS.length+1, "Pergunta "+(i+1)+" de "+PERGUNTAS.length);
 }
@@ -508,9 +542,10 @@ $("btnVoltar").addEventListener("click", ()=>{
   else { mostrar("telaEntrada"); renderEntrada(); }
 });
 
-// Pontuação: 1 ponto por acerto. 0–5 Básico · 6–10 Intermediário · 11–15 Avançado
+// Pontuação: 1 ponto por acerto, de 0 a 7. 0–2 Básico · 3–4 Intermediário · 5–7 Avançado
+// (mesma proporção do roteiro original de 15 perguntas: até 1/3, até 2/3, acima disso).
 function acertos(){ return estado.respostas.filter(r=>r===0).length; }
-function nivel(){ const a=acertos(); if(a<=5) return "Básico"; if(a<=10) return "Intermediário"; return "Avançado"; }
+function nivel(){ const a=acertos(); if(a<=2) return "Básico"; if(a<=4) return "Intermediário"; return "Avançado"; }
 
 // Dados de contato
 function irContato(){
