@@ -400,7 +400,7 @@ const CONFIG = {
   // Vazio = mostra só a capa, sem botão de play.
   VIDEO_URL: "",
   // URL do Google Apps Script que grava na planilha (ver apps-script.gs). Vazio = não envia.
-  LEADS_ENDPOINT: "",
+  LEADS_ENDPOINT: "https://script.google.com/macros/s/AKfycbzQBst6rVIeR05CYQcmM80ZB1ai2Fov3pyZgtgGV1u4uJAhzxh0-VXOsaVSBOgxp8mnTw/exec",
   PRIVACIDADE_URL: "https://cabinetfrancais.com.br/politica-de-privacidade",
   CONTATO_URL: "https://cabinetfrancais.com.br/contato"
 };
@@ -617,7 +617,7 @@ $("form").addEventListener("submit", e=>{
   }, utms());
 
   if(CONFIG.LEADS_ENDPOINT){
-    fetch(CONFIG.LEADS_ENDPOINT,{method:"POST",mode:"no-cors",body:new URLSearchParams(dados)}).catch(()=>{});
+    fetch(CONFIG.LEADS_ENDPOINT,{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams(dados)}).catch(()=>{});
   } else {
     console.warn("LEADS_ENDPOINT vazio: os dados do formulário não foram enviados.");
   }
