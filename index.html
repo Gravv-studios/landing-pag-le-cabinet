@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Descubra o seu nível de francês em 3 minutos · Le Cabinet Français</title>
-<meta name="description" content="Teste de nível gratuito: 7 perguntas rápidas para saber se você está no básico, no intermediário ou no avançado. Com o Prof. Carlos Valoussière.">
+<title>Descubra o seu nível de francês em 2 minutos · Le Cabinet Français</title>
+<meta name="description" content="Teste de nível gratuito: 5 perguntas rápidas para saber se você está no básico, no intermediário ou no avançado. Com o Prof. Carlos Valoussière.">
 <meta property="og:title" content="Qual é o seu nível de francês?">
-<meta property="og:description" content="Teste gratuito de 3 minutos com o Prof. Carlos Valoussière, historiador formado pela Sorbonne.">
+<meta property="og:description" content="Teste gratuito de 2 minutos com o Prof. Carlos Valoussière, historiador formado pela Sorbonne.">
 <meta property="og:image" content="img/carlos.jpg">
 <meta name="theme-color" content="#1D2044">
 <!-- Meta Pixel Code -->
@@ -204,6 +204,11 @@ src="https://www.facebook.com/tr?id=933059386031163&ev=PageView&noscript=1"/></n
   }
   @media (min-width:821px){footer{padding-bottom:44px}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+  .nota-canal{margin-top:10px}
+  .lnk-canal{color:var(--ouro-claro);text-decoration:underline;font-weight:600}
+  .como-seguir{font-size:.9rem;margin:14px 0 0;color:#5b5d78}
+  .canal-extra{font-size:.9rem;margin-top:16px}
+  .consent{font-size:.8rem;color:#6b6d85;margin:4px 0 16px}
 </style>
 </head>
 <body>
@@ -221,23 +226,93 @@ src="https://www.facebook.com/tr?id=933059386031163&ev=PageView&noscript=1"/></n
       </button>
     </div>
 
-    <span class="selo">Teste gratuito · 3 minutos</span>
-    <h1>Descubra o seu nível de francês em 3 minutos</h1>
-    <p class="sub">Responda 7 perguntas rápidas e saiba se você está no básico, no intermediário ou no avançado. No final, você recebe o seu resultado e um convite para o grupo VIP das Turmas de Janeiro do Prof. Carlos Valoussière.</p>
-    <a class="btn" id="ctaTopo" href="#teste">Fazer o teste gratuito</a>
+    <span class="selo">Teste gratuito · 2 minutos</span>
+    <h1>Descubra o seu nível de francês em 2 minutos</h1>
+    <p class="sub">5 perguntas rápidas para saber se você está no básico, no intermediário ou no avançado. Com o resultado, você ganha acesso ao canal VIP das Turmas de Janeiro do Prof. Carlos Valoussière.</p>
+    <a class="btn" id="ctaTopo" href="#teste">Começar o teste agora</a>
     <p class="nota">Sem cadastro para começar. Funciona no celular.</p>
+    <p class="nota nota-canal">Só quer o convite da aula aberta de 17/12? <a class="lnk-canal" id="lnkCanalTopo" href="#" target="_blank" rel="noopener">Siga o canal no WhatsApp</a></p>
   </div>
 </header>
 
 <main>
+
+<!-- 2 · TESTE (logo abaixo do topo) -->
+<section class="teste" id="teste">
+  <div class="wrap">
+    <div class="titulo-secao">
+      <div class="eyebrow">Teste gratuito</div>
+      <h2>Teste de nível · Le Cabinet Français</h2>
+      <p>Sem consultar nada: o teste só serve para indicar a turma ideal para você.</p>
+    </div>
+
+    <div class="quiz" id="quiz" aria-live="polite">
+      <div class="quiz-topo">
+        <div class="progresso-info"><span id="progTxt">Antes de começar</span><span id="progPct"></span></div>
+        <div class="barra" role="progressbar" aria-label="Progresso do teste" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barra"><span id="barraFill"></span></div>
+      </div>
+
+      <!-- Pergunta de entrada -->
+      <div class="tela ativa" id="telaEntrada">
+        <div class="parte">Pergunta inicial</div>
+        <div class="enunciado">Você já estudou francês?</div>
+        <div class="opcoes" id="opcoesEntrada"></div>
+      </div>
+
+      <!-- Perguntas -->
+      <div class="tela" id="telaPergunta">
+        <div class="parte" id="qParte"></div>
+        <div class="enunciado" id="qEnunciado"></div>
+        <p class="dica" id="qDica" hidden>Nunca estudou? Sem problema: escolha a opção que parecer mais certa. Isso ajuda a indicar a turma ideal para você.</p>
+        <div class="opcoes" id="qOpcoes"></div>
+        <div class="feedback" id="qFeedback" hidden role="status"><strong id="fbTitulo"></strong><p id="fbTexto"></p></div>
+        <div class="acoes">
+          <button class="btn btn-ghost" type="button" id="btnVoltar">← Voltar</button>
+          <button class="btn" type="button" id="btnProxima" disabled>Próxima</button>
+        </div>
+      </div>
+
+      <!-- Dados de contato -->
+      <div class="tela" id="telaContato">
+        <div class="parte">Último passo</div>
+        <div class="enunciado" style="margin-bottom:12px">Para onde enviamos o seu resultado?</div>
+        <p class="intro-form" id="introForm"></p>
+        <form id="form" novalidate>
+          <div class="campo"><label class="rot" for="fNome">Seu nome</label><input type="text" id="fNome" name="nome" autocomplete="name" required><div class="erro">Informe o seu nome.</div></div>
+          <div class="campo"><label class="rot" for="fZap">Seu WhatsApp com DDD</label><input type="tel" id="fZap" name="whatsapp" autocomplete="tel-national" inputmode="numeric" placeholder="(11) 91234-5678" required><div class="erro">Informe um WhatsApp válido, com DDD.</div></div>
+          <div class="campo"><label class="rot" for="fEmail">Seu e-mail <span class="opc">(opcional)</span></label><input type="email" id="fEmail" name="email" autocomplete="email"><div class="erro">Informe um e-mail válido.</div></div>
+
+          <p class="consent">Ao tocar em "Ver meu resultado", você autoriza o Le Cabinet Français a enviar o resultado e informações sobre as turmas por WhatsApp e e-mail. Você pode pedir para sair a qualquer momento.</p>
+
+          <div class="acoes">
+            <button class="btn btn-ghost" type="button" id="btnVoltarForm">← Voltar</button>
+            <button class="btn" type="submit">Ver meu resultado</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Resultado -->
+      <div class="tela resultado" id="telaResultado">
+        <div class="eyebrow" id="rOla"></div>
+        <h3>Seu nível é: <em id="rNivel"></em> 🇫🇷</h3>
+        <div class="pts" id="rPts"></div>
+        <p class="texto" id="rTexto"></p>
+        <div class="chamada"><strong>Próximo passo:</strong> siga agora o canal VIP no WhatsApp para receber o convite da aula aberta de quinta, 17/12, às 20h, e a condição especial de Turma Fundadora, com vagas limitadas.</div>
+        <a class="btn" id="btnVip" href="#" target="_blank" rel="noopener">Seguir o canal no WhatsApp</a>
+        <p class="como-seguir">Ao abrir o WhatsApp, toque em <strong>Seguir</strong> e depois no sininho 🔔 para ser avisado das novidades.</p>
+        <p class="obs">O nível é uma indicação inicial: na primeira aula o professor confirma se a turma é a ideal para você.</p>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- 2 · COMO FUNCIONA -->
 <section>
   <div class="wrap">
     <div class="titulo-secao"><div class="eyebrow">Como funciona</div><h2>Três passos simples</h2></div>
     <div class="passos">
-      <div class="passo"><div class="num">1</div><h3>Faça o teste</h3><p>7 perguntas de múltipla escolha, do mais simples ao mais avançado. A cada resposta, você já vê a explicação. Não precisa estudar antes.</p></div>
+      <div class="passo"><div class="num">1</div><h3>Faça o teste</h3><p>5 perguntas de múltipla escolha, do mais simples ao mais avançado. A cada resposta, você já vê a explicação. Não precisa estudar antes.</p></div>
       <div class="passo"><div class="num">2</div><h3>Receba o seu nível</h3><p>Na hora, você descobre em qual nível está e o que precisa para avançar.</p></div>
-      <div class="passo"><div class="num">3</div><h3>Entre no grupo VIP</h3><p>Conteúdos exclusivos, a aula aberta de 17/12 e a condição especial de Turma Fundadora, só para quem estiver no grupo.</p></div>
+      <div class="passo"><div class="num">3</div><h3>Siga o canal VIP</h3><p>Conteúdos exclusivos, a aula aberta de 17/12 e a condição especial de Turma Fundadora, só para quem seguir o canal no WhatsApp.</p></div>
     </div>
   </div>
 </section>
@@ -279,99 +354,25 @@ src="https://www.facebook.com/tr?id=933059386031163&ev=PageView&noscript=1"/></n
         <li>Turmas pequenas, de 6 a 8 alunos, para que todos falem em todas as aulas</li>
         <li>Aulas ao vivo com o próprio professor</li>
         <li>Material didático exclusivo, criado pelo Prof. Carlos, de presente</li>
-        <li>Condição especial de Turma Fundadora, apresentada primeiro no grupo VIP</li>
+        <li>Condição especial de Turma Fundadora, apresentada primeiro no canal VIP</li>
       </ul>
       <a class="btn" href="#teste">Quero descobrir meu nível</a>
     </div>
   </div>
 </section>
 
-<!-- 6 · TESTE -->
-<section class="teste" id="teste">
-  <div class="wrap">
-    <div class="titulo-secao">
-      <div class="eyebrow">Teste gratuito</div>
-      <h2>Teste de nível · Le Cabinet Français</h2>
-      <p>Responda com sinceridade, sem consultar nada. Se não souber, escolha a opção que parecer mais certa: o teste serve para indicar a turma ideal para você, não para dar nota.</p>
-    </div>
-
-    <div class="quiz" id="quiz" aria-live="polite">
-      <div class="quiz-topo">
-        <div class="progresso-info"><span id="progTxt">Antes de começar</span><span id="progPct"></span></div>
-        <div class="barra" role="progressbar" aria-label="Progresso do teste" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barra"><span id="barraFill"></span></div>
-      </div>
-
-      <!-- Pergunta de entrada -->
-      <div class="tela ativa" id="telaEntrada">
-        <div class="parte">Pergunta inicial</div>
-        <div class="enunciado">Você já estudou francês?</div>
-        <div class="opcoes" id="opcoesEntrada"></div>
-      </div>
-
-      <!-- Perguntas -->
-      <div class="tela" id="telaPergunta">
-        <div class="parte" id="qParte"></div>
-        <div class="enunciado" id="qEnunciado"></div>
-        <p class="dica" id="qDica" hidden>Nunca estudou? Sem problema: escolha a opção que parecer mais certa. Isso ajuda a indicar a turma ideal para você.</p>
-        <div class="opcoes" id="qOpcoes"></div>
-        <div class="feedback" id="qFeedback" hidden role="status"><strong id="fbTitulo"></strong><p id="fbTexto"></p></div>
-        <div class="acoes">
-          <button class="btn btn-ghost" type="button" id="btnVoltar">← Voltar</button>
-          <button class="btn" type="button" id="btnProxima" disabled>Próxima</button>
-        </div>
-      </div>
-
-      <!-- Dados de contato -->
-      <div class="tela" id="telaContato">
-        <div class="parte">Último passo</div>
-        <div class="enunciado" style="margin-bottom:12px">Para onde enviamos o seu resultado?</div>
-        <p class="intro-form" id="introForm"></p>
-        <form id="form" novalidate>
-          <div class="campo"><label class="rot" for="fNome">Seu nome</label><input type="text" id="fNome" name="nome" autocomplete="name" required><div class="erro">Informe o seu nome.</div></div>
-          <div class="campo"><label class="rot" for="fZap">Seu WhatsApp com DDD</label><input type="tel" id="fZap" name="whatsapp" autocomplete="tel-national" inputmode="numeric" placeholder="(11) 91234-5678" required><div class="erro">Informe um WhatsApp válido, com DDD.</div></div>
-          <div class="campo"><label class="rot" for="fEmail">Seu e-mail</label><input type="email" id="fEmail" name="email" autocomplete="email" required><div class="erro">Informe um e-mail válido.</div></div>
-
-          <fieldset class="campo" style="border:0;padding:0;margin:0 0 18px"><legend class="rot">Por que você quer aprender francês? <span class="opc">(opcional)</span></legend>
-            <div class="chips" data-name="motivo"></div></fieldset>
-          <fieldset class="campo" style="border:0;padding:0;margin:0 0 18px"><legend class="rot">Qual período seria melhor para as aulas? <span class="opc">(opcional)</span></legend>
-            <div class="chips" data-name="periodo"></div></fieldset>
-          <fieldset class="campo" style="border:0;padding:0;margin:0 0 18px"><legend class="rot">Você tem interesse nas Turmas de Janeiro? <span class="opc">(opcional)</span></legend>
-            <div class="chips" data-name="interesse"></div></fieldset>
-
-          <div class="campo"><label class="aceite"><input type="checkbox" id="fAceite" name="autorizacao" required><span>Autorizo o Le Cabinet Français a me enviar o resultado e informações sobre as turmas por WhatsApp e e-mail.</span></label><div class="erro">Marque a autorização para receber o seu resultado.</div></div>
-
-          <div class="acoes">
-            <button class="btn btn-ghost" type="button" id="btnVoltarForm">← Voltar</button>
-            <button class="btn" type="submit">Ver meu resultado</button>
-          </div>
-        </form>
-      </div>
-
-      <!-- Resultado -->
-      <div class="tela resultado" id="telaResultado">
-        <div class="eyebrow" id="rOla"></div>
-        <h3>Seu nível é: <em id="rNivel"></em> 🇫🇷</h3>
-        <div class="pts" id="rPts"></div>
-        <p class="texto" id="rTexto"></p>
-        <div class="chamada"><strong>Próximo passo:</strong> entre agora no grupo VIP para receber conteúdos exclusivos, o convite da aula aberta de 17/12 e a condição especial de Turma Fundadora, com vagas limitadas.</div>
-        <a class="btn" id="btnVip" href="#" target="_blank" rel="noopener">Entrar no grupo VIP</a>
-        <p class="obs">O nível é uma indicação inicial: na primeira aula o professor confirma se a turma é a ideal para você.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- 7 · FAQ -->
 <section>
   <div class="wrap">
     <div class="titulo-secao"><div class="eyebrow">Dúvidas</div><h2>Perguntas frequentes</h2></div>
     <div class="faq">
-      <details><summary>O teste é gratuito?</summary><p>Sim, totalmente gratuito, e leva cerca de 3 minutos.</p></details>
-      <details><summary>Nunca estudei francês. Posso fazer?</summary><p>Pode, e deve. Responda as 7 perguntas mesmo assim: se não souber, escolha a opção que parecer mais certa. O resultado indica a turma ideal para você começar.</p></details>
-      <details><summary>O que é o grupo VIP?</summary><p>Um grupo de WhatsApp só de avisos, em que apenas o professor e a equipe enviam mensagens. Lá você recebe conteúdos, o link da aula aberta e a condição especial da Turma Fundadora.</p></details>
-      <details><summary>Quando começam as turmas?</summary><p>Em janeiro de 2027. Datas e horários são divulgados no grupo VIP e na aula aberta.</p></details>
+      <details><summary>O teste é gratuito?</summary><p>Sim, totalmente gratuito, e leva cerca de 2 minutos.</p></details>
+      <details><summary>Nunca estudei francês. Posso fazer?</summary><p>Pode, e deve. Responda as 5 perguntas mesmo assim: se não souber, escolha a opção que parecer mais certa. O resultado indica a turma ideal para você começar.</p></details>
+      <details><summary>O que é o canal VIP?</summary><p>Um canal do WhatsApp só de avisos, em que apenas o professor e a equipe publicam. Ninguém vê o seu número. Lá você recebe conteúdos, o link da aula aberta e a condição especial da Turma Fundadora.</p></details>
+      <details><summary>Quando começam as turmas?</summary><p>Em janeiro de 2027. Datas e horários são divulgados no canal VIP e na aula aberta.</p></details>
       <details><summary>As aulas são ao vivo?</summary><p>Sim, ao vivo e online, com o Prof. Carlos, em turmas de 6 a 8 alunos.</p></details>
-      <details><summary>Vou receber spam?</summary><p>Não. Seus dados são usados só para enviar o seu resultado e informações sobre as turmas. Você pode sair do grupo quando quiser.</p></details>
+      <details><summary>Vou receber spam?</summary><p>Não. Seus dados são usados só para enviar o seu resultado e informações sobre as turmas. Você pode deixar de seguir o canal quando quiser.</p></details>
     </div>
   </div>
 </section>
@@ -394,7 +395,7 @@ src="https://www.facebook.com/tr?id=933059386031163&ev=PageView&noscript=1"/></n
    CONFIGURAÇÃO · preencha antes de publicar
    ============================================================ */
 const CONFIG = {
-  // Link de convite do grupo VIP de WhatsApp
+  // Link do canal VIP do WhatsApp "Le Cabinet Français"
   WHATSAPP_VIP_URL: "https://whatsapp.com/channel/0029VbCHObNE50UlbyAlUE18",
   // Vídeo do professor: link do YouTube, do Vimeo ou de um arquivo .mp4.
   // Vazio = mostra só a capa, sem botão de play.
@@ -417,23 +418,23 @@ const ENTRADA = [
   {t:"Já falo bem e quero aperfeiçoar", v:"fluente"}
 ];
 
-// 7 perguntas: 3 do básico, 2 do intermediário e 2 do avançado (escolhidas das 15 do roteiro).
+// 5 perguntas: 2 do básico, 2 do intermediário e 1 do avançado (v2, 11/12: o teste ficou mais curto).
 // "e" é a explicação mostrada logo depois que a pessoa responde.
 const PERGUNTAS = [
   {p:"Nível básico", q:'Responda: "Bonjour, je m\'appelle Marie. Et vous ?"', o:["Je m'appelle Paulo.","J'ai Paulo.","Je suis appelle Paulo.","Moi appelle Paulo."],
    e:'Para dizer o nome, o francês usa o verbo s\'appeler: "je m\'appelle", que é literalmente "eu me chamo". "J\'ai" vem do verbo avoir (ter) e não serve para nome.'},
   {p:"Nível básico", q:'Complete: "J\'___ 25 ans."', o:["ai","suis","as","est"],
    e:'Em francês, a idade se diz com o verbo avoir (ter), como em português: "J\'ai 25 ans" = "Tenho 25 anos". Nunca com être ("je suis"). "As" é a forma do tu e "est" é do verbo être.'},
-  {p:"Nível básico", q:'Complete: "Nous ___ au cinéma ce soir."', o:["allons","allez","vont","vais"],
-   e:'O verbo aller (ir) é irregular: je vais, tu vas, il va, nous allons, vous allez, ils vont. Com "nous", a forma é "allons": "Nous allons au cinéma" = "Nós vamos ao cinema".'},
+  /*{p:"Nível básico", q:'Complete: "Nous ___ au cinéma ce soir."', o:["allons","allez","vont","vais"],
+   e:'O verbo aller (ir) é irregular: je vais, tu vas, il va, nous allons, vous allez, ils vont. Com "nous", a forma é "allons": "Nous allons au cinéma" = "Nós vamos ao cinema".'},*/
   {p:"Nível intermediário", q:'Complete: "Hier, elle ___ au marché."', o:["est allée","a allé","est allé","va"],
    e:'No passado composto (passé composé), o verbo aller usa o auxiliar être, e não avoir. Com être, o particípio concorda com o sujeito: elle é feminino, então "allée", com -e no final.'},
   {p:"Nível intermediário", q:'Complete: "Quand j\'étais petit, je ___ chez ma grand-mère tous les étés."', o:["allais","allé","irai","aille"],
    e:'Para hábitos no passado ("todos os verões", "quando eu era pequeno") usa-se o imparfait: "j\'allais" = "eu ia". "Irai" é futuro e "aille" é subjuntivo.'},
   {p:"Nível avançado", q:'Complete: "Il faut que tu ___ à l\'heure."', o:["sois","es","seras","étais"],
    e:'Depois de "il faut que" (é preciso que) vem sempre o subjuntivo. O subjuntivo de être com tu é "sois": "Il faut que tu sois à l\'heure" = "É preciso que você chegue na hora".'},
-  {p:"Nível avançado", q:'Complete: "C\'est le livre ___ je t\'ai parlé."', o:["dont","que","qui","où"],
-   e:'Usa-se "dont" quando o verbo pede a preposição "de". Como se diz "parler de quelque chose" (falar de algo), fica "le livre dont je t\'ai parlé" = "o livro de que te falei". "Que" só serve quando não há preposição.'}
+  /*{p:"Nível avançado", q:'Complete: "C\'est le livre ___ je t\'ai parlé."', o:["dont","que","qui","où"],
+   e:'Usa-se "dont" quando o verbo pede a preposição "de". Como se diz "parler de quelque chose" (falar de algo), fica "le livre dont je t\'ai parlé" = "o livro de que te falei". "Que" só serve quando não há preposição.'}*/
 ];
 
 const OPCOES_FORM = {
@@ -486,8 +487,9 @@ function criarOpcao(texto, letra, sel, onClick){
 function renderEntrada(){
   const box=$("opcoesEntrada"); box.innerHTML="";
   ENTRADA.forEach((e,i)=> box.appendChild(criarOpcao(e.t, LETRAS[i], estado.entrada===e.v, ()=>{
+    if(estado.entrada===null){ try{ window.fbq && fbq("trackCustom","TesteIniciado"); }catch(err){} }
     estado.entrada=e.v; renderEntrada();
-    // Todos fazem as 7 perguntas, inclusive quem nunca estudou
+    // Todos fazem as 5 perguntas, inclusive quem nunca estudou
     setTimeout(()=>{ estado.atual=0; renderPergunta(); rolarParaQuiz(); },250);
   })));
   progresso(0,1,"Antes de começar");
@@ -542,15 +544,15 @@ $("btnVoltar").addEventListener("click", ()=>{
   else { mostrar("telaEntrada"); renderEntrada(); }
 });
 
-// Pontuação: 1 ponto por acerto, de 0 a 7. 0–2 Básico · 3–4 Intermediário · 5–7 Avançado
+// Pontuação: 1 ponto por acerto, de 0 a 5. 0–1 Básico · 2–3 Intermediário · 4–5 Avançado
 // (mesma proporção do roteiro original de 15 perguntas: até 1/3, até 2/3, acima disso).
 function acertos(){ return estado.respostas.filter(r=>r===0).length; }
-function nivel(){ const a=acertos(); if(a<=2) return "Básico"; if(a<=4) return "Intermediário"; return "Avançado"; }
+function nivel(){ const a=acertos(); if(a<=1) return "Básico"; if(a<=3) return "Intermediário"; return "Avançado"; }
 
 // Dados de contato
 function irContato(){
   mostrar("telaContato");
-  $("introForm").textContent = "Pronto! Seu resultado já está calculado. Preencha os dados abaixo para ver o seu nível.";
+  $("introForm").textContent = "Pronto! Seu resultado já está calculado. Só falta o seu nome e WhatsApp para ver o seu nível.";
   progresso(PERGUNTAS.length, PERGUNTAS.length+1, "Último passo");
   try{ window.fbq && fbq("trackCustom","TesteConcluido"); }catch(e){}
 }
@@ -582,11 +584,11 @@ function validar(){
   marca($("fNome"), $("fNome").value.trim().length>=2);
   const zap=$("fZap").value.replace(/\D/g,"");
   marca($("fZap"), zap.length>=10 && zap.length<=11);
-  marca($("fEmail"), /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("fEmail").value.trim()));
-  marca($("fAceite"), $("fAceite").checked);
+  const em=$("fEmail").value.trim();
+  marca($("fEmail"), em==="" || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em));
   return ok;
 }
-["fNome","fZap","fEmail","fAceite"].forEach(id=>$(id).addEventListener("change",()=>{
+["fNome","fZap","fEmail"].forEach(id=>$(id).addEventListener("change",()=>{
   if($(id).closest(".campo").classList.contains("invalido")) validar();
 }));
 
@@ -640,6 +642,8 @@ function mostrarResultado(nome){
 
 // Links
 $("btnVip").href = CONFIG.WHATSAPP_VIP_URL;
+$("lnkCanalTopo").href = CONFIG.WHATSAPP_VIP_URL;
+$("lnkCanalTopo").addEventListener("click",()=>{ try{ if(window.fbq){ fbq("track","Contact",{content_name:"Canal WhatsApp - topo"}); fbq("trackCustom","CanalTopo"); } }catch(e){} });
 $("btnVip").addEventListener("click",()=>{ try{ if(window.fbq){ fbq("track","Contact",{content_name:"Grupo VIP WhatsApp"}); fbq("trackCustom","EntrouGrupoVIP"); } }catch(e){} });
 $("lnkPrivacidade").href = CONFIG.PRIVACIDADE_URL;
 $("lnkContato").href = CONFIG.CONTATO_URL;
